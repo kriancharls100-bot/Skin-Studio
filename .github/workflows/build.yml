@@ -1,5 +1,5 @@
 name: Build Custom Skin Studio
-# Re-run build after the source ZIP was uploaded.
+# Re-run build after source or workflow changes.
 
 on:
   push:
@@ -33,6 +33,12 @@ jobs:
 
       - name: Extract source archive
         run: unzip -q CustomSkinStudio-source.zip -d .
+
+      - name: Fix Minecraft 1.21.1 PlayerSkin package
+        run: |
+          sed -i 's/net\.minecraft\.world\.entity\.player\.PlayerSkin/net.minecraft.client.resources.PlayerSkin/g' \
+            CustomSkinStudio/src/main/java/com/customskinstudio/mixin/AbstractClientPlayerMixin.java \
+            CustomSkinStudio/src/main/java/com/customskinstudio/client/SkinManager.java
 
       - name: Build mod
         run: gradle -p CustomSkinStudio clean build --stacktrace
