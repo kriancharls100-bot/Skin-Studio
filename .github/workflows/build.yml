@@ -15,7 +15,6 @@ permissions:
 
 jobs:
   build:
-    if: ${{ hashFiles('CustomSkinStudio-source.zip') != '' }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
